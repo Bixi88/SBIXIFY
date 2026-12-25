@@ -2605,7 +2605,7 @@
                 <i class="fa-solid fa-equals mr-2.5 custom-text-accent"></i> Impostazioni
             </h3>
             
-            <div id="updateSection">
+            <div id="updateSection" style="display:none">
                 <label class="block text-xs font-bold uppercase tracking-wider custom-text-muted mb-2">Aggiornamenti</label>
                 <p id="updateVersionInfo" class="text-[10px] custom-text-muted leading-snug mb-3"></p>
                 <div class="flex space-x-2 items-center">
@@ -2641,7 +2641,7 @@
                 <p id="bgAudioMsg" class="text-[10px] mt-2 custom-text-muted leading-snug"></p>
             </div>
 
-            <div class="mt-5 border-t border-white/5 pt-4" id="backupSection">
+            <div class="mt-5 border-t border-white/5 pt-4" id="backupSection" style="display:none">
                 <label class="block text-xs font-bold uppercase tracking-wider custom-text-muted mb-2">Dati dell'app</label>
                 <p class="text-[10px] custom-text-muted leading-snug mb-3">Salva recenti, playlist e ultimo brano in un file nella cartella Download. Per ripristinarli (anche dopo aver reinstallato l'app) scegli quel file con "Importa".</p>
                 <div class="flex space-x-2">
@@ -4100,6 +4100,9 @@
                 a.muted = this._muted;
                 if (nativeHttp()) this._clearSrc(); // il brano precedente si ferma subito, il nuovo arriva dopo la risoluzione
                 Promise.resolve().then(() => { if (this._tok === tok && this.mode === 'audio') this._emit(PS.UNSTARTED); });
+                // PWA/browser: niente stream dal Worker (lento a partire), si usa subito
+                // l'IFrame YouTube come nella vecchia SBIXIFY: partenza immediata.
+                if (!nativeHttp()) { this._fallbackToYt('pwa'); return; }
                 this._setSrc(id, tok, this._startSec > 0 ? this._startSec : null, false);
                 if (autoplay) {
                     this._watchdog = setTimeout(() => {

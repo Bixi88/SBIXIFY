@@ -4,7 +4,7 @@
 // Questa versione va aggiornata SOLO se un giorno modifichi la logica
 // di questo file (nuove strategie di cache, nuovi asset precaricati, ecc.) —
 // non per i normali aggiornamenti di index.html.
-const CACHE_NAME = 'sbixify-cache-v3';
+const CACHE_NAME = 'sbixify-cache-v4';
 
 // Cache separata per le immagini (thumbnail YouTube, artwork iTunes): a
 // differenza della cache dell'app shell, questa non va mai svuotata negli
@@ -18,7 +18,10 @@ const ASSETS = [
   './index.html',
   './manifest.json',
   './192x192.png',
-  './512x512.png'
+  './512x512.png',
+  './assets/css/tailwind.css',
+  './assets/css/fonts.css',
+  './assets/css/font-awesome.css'
 ];
 
 // Domini di API dinamiche: mai in cache, sempre rete diretta, per evitare
